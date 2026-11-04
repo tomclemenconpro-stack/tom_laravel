@@ -48,6 +48,11 @@ class PagesTest extends TestCase
             ->assertDontSee('Archives');
     }
 
+    public function test_m3_le_menu_contient_un_lien_vers_categories(): void
+    {
+        $this->get('/')->assertSee(route('categories.index'), false);
+    }
+
     public function test_m3_chaque_categorie_affiche_son_nombre_de_livres(): void
     {
         $policier = Categorie::factory()->create(['nom' => 'Policier']);
