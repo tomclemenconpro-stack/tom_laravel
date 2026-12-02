@@ -1,0 +1,11 @@
+{
+    "intelephense.environment.includePaths": [
+        "projetLaravel/vendor"
+    ],
+    "intelephense.environment.documentRoot": "projetLaravel",
+    "intelephense.completion.fullyQualifyGlobalConstantsAndFunctions": false,
+    "intelephense.files.associations": [
+        "*.php"
+    ],
+    "php.validate.enable": true
+}

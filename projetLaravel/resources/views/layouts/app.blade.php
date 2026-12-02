@@ -397,6 +397,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('auteurs.*') ? 'active' : '' }}" href="{{ route('auteurs.index') }}">
+                            <i class="fas fa-pen-nib"></i> Auteurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
                             <i class="fas fa-info-circle"></i> À propos
                         </a>
@@ -432,6 +437,9 @@
                             </a>
                             <a href="{{ route('gestion.editeurs.index') }}" class="nav-link text-white">
                                 <i class="fas fa-building me-1"></i>Éditeurs
+                            </a>
+                            <a href="{{ route('gestion.auteurs.index') }}" class="nav-link text-white">
+                                <i class="fas fa-pen-nib me-1"></i>Auteurs
                             </a>
                             <a href="{{ route('gestion.emprunts.retards') }}" class="nav-link text-white">
                                 <i class="fas fa-clock me-1"></i>Retards
