@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -16,5 +17,17 @@ class DatabaseSeeder extends Seeder
             CategorieSeeder::class,
             LivreSeeder::class,
         ]);
+
+        foreach ([
+            'admin' => 'admin@bibliotech.test',
+            'bibliothecaire' => 'bibliothecaire@bibliotech.test',
+            'adherent' => 'adherent@bibliotech.test',
+        ] as $role => $email) {
+            $user = User::firstOrCreate(
+                ['email' => $email],
+                ['name' => ucfirst($role), 'password' => 'password']
+            );
+            $user->forceFill(['role' => $role])->save();
+        }
     }
 }

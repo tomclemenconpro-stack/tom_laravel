@@ -53,7 +53,26 @@
                     </dl>
 
                     <h2 class="h5">Résumé</h2>
-                    <p>{!! $livre->resume !!}</p>
+                    <p>{{ $livre->resume }}</p>
+
+                    @if ($livre->disponible)
+                        @auth
+                            <form action="{{ route('livres.emprunter', $livre) }}" method="POST" class="mt-4">
+                                @csrf
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-bookmark me-2"></i>Emprunter ce livre
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-outline-primary mt-4">
+                                Connectez-vous pour emprunter
+                            </a>
+                        @endauth
+                    @else
+                        <p class="text-muted mt-4 mb-0">
+                            <i class="fas fa-circle-info me-1"></i>Ce livre n’est pas disponible actuellement.
+                        </p>
+                    @endif
                 </div>
             </div>
         </div>

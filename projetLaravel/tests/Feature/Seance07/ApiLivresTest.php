@@ -124,4 +124,63 @@ class ApiLivresTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['titre', 'auteur_id']);
     }
+
+    // ── Mission 7.5 🔴 — Obtenir un jeton ────────────────────────
+
+    public function test_m5_un_utilisateur_peut_obtenir_un_jeton_pour_son_appareil(): void
+    {
+        $user = $this->bibliothecaire();
+
+        $response = $this->postJson(route('api.jetons.store'), [
+            'email' => $user->email,
+            'password' => 'password',
+            'appareil' => 'Ma ville',
+        ]);
+
+        $response->assertCreated()->assertJsonStructure(['jeton']);
+        $jeton = $response->json('jeton');
+        $this->assertIsString($jeton);
+
+        $this->withToken($jeton)
+            ->postJson('/api/livres', ['titre' => 'Incomplet'])
+            ->assertUnprocessable();
+    }
+
+    public function test_m5_les_identifiants_invalides_ont_le_meme_message(): void
+    {
+        $user = $this->bibliothecaire();
+        $donnees = ['password' => 'mauvais', 'appareil' => 'Ma ville'];
+
+        $motDePasseInvalide = $this->postJson(route('api.jetons.store'), [
+            ...$donnees,
+            'email' => $user->email,
+        ]);
+        $compteInconnu = $this->postJson(route('api.jetons.store'), [
+            ...$donnees,
+            'email' => 'inconnu@example.fr',
+        ]);
+
+        $motDePasseInvalide->assertUnprocessable();
+        $compteInconnu->assertUnprocessable();
+        $this->assertSame(
+            $motDePasseInvalide->json('message'),
+            $compteInconnu->json('message')
+        );
+    }
+
+    public function test_m5_la_creation_de_jeton_est_limitee_a_cinq_essais_par_minute(): void
+    {
+        $user = $this->bibliothecaire();
+        $donnees = [
+            'email' => $user->email,
+            'password' => 'mauvais',
+            'appareil' => 'Ma ville',
+        ];
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson(route('api.jetons.store'), $donnees)->assertUnprocessable();
+        }
+
+        $this->postJson(route('api.jetons.store'), $donnees)->assertTooManyRequests();
+    }
 }

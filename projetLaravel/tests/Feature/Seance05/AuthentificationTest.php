@@ -107,6 +107,23 @@ class AuthentificationTest extends TestCase
         $this->actingAs($this->compte('admin'))->get('/gestion/categories')->assertOk();
     }
 
+    public function test_m2_le_menu_adapte_ses_liens_au_role_connecte(): void
+    {
+        $this->get('/')
+            ->assertSee(route('login'), false)
+            ->assertSee(route('register'), false)
+            ->assertDontSee(route('gestion.livres.index'), false);
+
+        $this->actingAs($this->compte('adherent'))
+            ->get('/')
+            ->assertSee('Déconnexion')
+            ->assertDontSee(route('gestion.livres.index'), false);
+
+        $this->actingAs($this->compte('bibliothecaire'))
+            ->get('/')
+            ->assertSee(route('gestion.livres.index'), false);
+    }
+
     public function test_m2_le_seeder_cree_un_compte_par_role(): void
     {
         $this->seed();

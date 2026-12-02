@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Livre extends Model
 {
@@ -47,6 +48,11 @@ class Livre extends Model
         return $this->belongsTo(Auteur::class);
     }
 
+    public function emprunts(): HasMany
+    {
+        return $this->hasMany(Emprunt::class);
+    }
+
     /**
      * Livres que l'on peut emprunter.
      */
@@ -57,7 +63,7 @@ class Livre extends Model
 
     /**
      * Recherche par titre ou auteur.
-    * Le where(function…) regroupe les recherches sur le titre et l'auteur.
+     * Le where(function…) regroupe les recherches sur le titre et l'auteur.
      * Les parenthèses empêchent le OR d'« avaler » les autres conditions (disponible = 1…).
      */
     public function scopeRecherche(Builder $query, string $terme): Builder

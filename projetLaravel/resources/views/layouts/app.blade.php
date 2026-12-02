@@ -84,6 +84,7 @@
         }
 
         .navbar-toggler { border-color: rgba(255, 255, 255, .35); }
+        .navbar-user { color: rgba(255, 255, 255, .82); font-size: .9rem; }
 
         .nav-search .form-control {
             min-width: 190px;
@@ -397,13 +398,41 @@
                     </li>
                 </ul>
 
-                <form class="d-none d-lg-flex nav-search" action="{{ route('livres.search') }}" method="GET" role="search">
+                <form class="d-none d-lg-flex nav-search me-lg-3" action="{{ route('livres.search') }}" method="GET" role="search">
                     <input class="form-control me-2" type="search" name="q" aria-label="Rechercher"
                            placeholder="Titre ou auteur…" value="{{ request('q') }}">
                     <button class="btn btn-outline-light" type="submit" aria-label="Lancer la recherche">
                         <i class="fas fa-search"></i>
                     </button>
                 </form>
+
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pb-3 pb-lg-0">
+                    @guest
+                        <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-right-to-bracket me-1"></i>Connexion
+                        </a>
+                        <a href="{{ route('register') }}" class="btn btn-light btn-sm">Créer un compte</a>
+                    @else
+                        <a href="{{ route('emprunts.mes') }}" class="nav-link text-white">
+                            <i class="fas fa-book-reader me-1"></i>Mes emprunts
+                        </a>
+                        @if(auth()->user()->isStaff())
+                            <a href="{{ route('gestion.livres.index') }}" class="nav-link text-white">
+                                <i class="fas fa-screwdriver-wrench me-1"></i>Gestion
+                            </a>
+                            <a href="{{ route('gestion.emprunts.retards') }}" class="nav-link text-white">
+                                <i class="fas fa-clock me-1"></i>Retards
+                            </a>
+                        @endif
+                        <span class="navbar-user">{{ auth()->user()->name }}</span>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm">
+                                <i class="fas fa-right-from-bracket me-1"></i>Déconnexion
+                            </button>
+                        </form>
+                    @endguest
+                </div>
             </div>
         </div>
     </nav>
