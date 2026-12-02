@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
 use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,9 @@ Route::get('/auteurs/{auteur}', [AuteurController::class, 'show'])->name('auteur
 
 Route::prefix('gestion')->name('gestion.')->group(function () {
     Route::resource('livres', GestionLivreController::class);
+    Route::resource('categories', GestionCategorieController::class)
+        ->except('show')
+        ->parameters(['categories' => 'categorie']);
 });
 
 // Démonstration : paramètre optionnel dans l'URL (séance 1)

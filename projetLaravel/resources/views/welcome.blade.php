@@ -2,45 +2,73 @@
 
 @section('content')
 <div class="container">
-    <div class="bg-primary text-white rounded-3 p-5 text-center mb-5">
-        <h1 class="display-5 mb-3"><i class="fas fa-book-open"></i> Bienvenue sur BiblioTech</h1>
-        <p class="lead mb-4">Le catalogue en ligne de la médiathèque</p>
-        <a href="{{ route('livres.index') }}" class="btn btn-light btn-lg">
-            <i class="fas fa-search"></i> Explorer le catalogue
+    <section class="hero-panel mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="hero-eyebrow">La médiathèque en ligne</p>
+                <h1>Des histoires<br><span>à vivre sans limite.</span></h1>
+                <p class="hero-description">
+                    Romans, enquêtes, voyages et découvertes : trouvez le prochain livre qui vous fera
+                    oublier l’heure.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('livres.index') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-book-open me-2"></i>Explorer le catalogue
+                    </a>
+                    <a href="{{ route('categories.index') }}" class="btn btn-outline-light btn-lg">
+                        Nos catégories
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-book">
+                        <i class="fas fa-book-open"></i>
+                        <span>Votre prochaine histoire commence ici</span>
+                    </div>
+                    <div class="hero-note"><i class="fas fa-sparkles"></i>À lire sans modération</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row stats-grid g-3 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div><span class="stat-value">{{ $stats['totalLivres'] }}</span><span class="stat-label">Livres au catalogue</span></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                <div><span class="stat-value">{{ $stats['livresDisponibles'] }}</span><span class="stat-label">Disponibles aujourd’hui</span></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                <div><span class="stat-value">{{ $stats['totalCategories'] }}</span><span class="stat-label">Univers à explorer</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <p class="section-eyebrow mb-2">Le coin des nouveautés</p>
+            <h2 class="mb-0">À découvrir en ce moment</h2>
+        </div>
+        <a href="{{ route('livres.index') }}" class="btn btn-outline-primary">
+            Tout le catalogue <i class="fas fa-arrow-right ms-2"></i>
         </a>
     </div>
 
-    <div class="row mb-5 text-center">
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 border-primary"><div class="card-body">
-                <i class="fas fa-book fa-2x text-primary mb-2"></i>
-                <h2 class="text-primary">{{ $stats['totalLivres'] }}</h2>
-                <p class="card-text">Livres au catalogue</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 border-success"><div class="card-body">
-                <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
-                <h2 class="text-success">{{ $stats['livresDisponibles'] }}</h2>
-                <p class="card-text">Disponibles</p>
-            </div></div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 border-info"><div class="card-body">
-                <i class="fas fa-tags fa-2x text-info mb-2"></i>
-                <h2 class="text-info">{{ $stats['totalCategories'] }}</h2>
-                <p class="card-text">Catégories</p>
-            </div></div>
-        </div>
-    </div>
-
-    <h2 class="mb-4"><i class="fas fa-star text-warning"></i> Nouveautés</h2>
-    <div class="row">
+    <div class="row g-4">
         @forelse($livresEnVedette as $livre)
-            <div class="col-md-4 mb-4"><x-livre-card :livre="$livre" /></div>
+            <div class="col-md-4"><x-livre-card :livre="$livre" /></div>
         @empty
             <div class="col-12">
-                <div class="alert alert-info">
+                <div class="alert alert-info shadow-sm">
                     Le catalogue est vide. Lancez <code>php artisan migrate:fresh --seed</code> pour le remplir.
                 </div>
             </div>

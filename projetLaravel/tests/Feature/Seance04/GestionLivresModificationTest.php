@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Seance04;
 
+use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -95,6 +96,25 @@ class GestionLivresModificationTest extends TestCase
             ->assertSee('name="_token"', false);
     }
 
+    public function test_m4_la_liste_filtre_par_titre_ou_auteur(): void
+    {
+        $zola = Auteur::factory()->create(['prenom' => 'Émile', 'nom' => 'Zola']);
+        Livre::factory()->create(['titre' => 'Germinal', 'auteur_id' => $zola->id]);
+        Livre::factory()->create(['titre' => 'Les Misérables']);
+
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('gestion.livres.index', ['q' => 'Zola']))
+            ->assertOk()
+            ->assertSee('Germinal')
+            ->assertDontSee('Les Misérables');
+
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('gestion.livres.index', ['q' => 'Misérables']))
+            ->assertOk()
+            ->assertSee('Les Misérables')
+            ->assertDontSee('Germinal');
+    }
+
     // ── Mission 4.3 🟡 — Les catégories, en autonomie ─────────────
 
     public function test_m3_on_peut_creer_une_categorie_et_son_slug_est_genere(): void
@@ -116,6 +136,17 @@ class GestionLivresModificationTest extends TestCase
             ->assertRedirect(route('gestion.categories.index'));
 
         $this->assertSame('Policier', $categorie->fresh()->nom);
+    }
+
+    public function test_m3_les_categories_refusent_un_nom_duplique_et_une_couleur_invalide(): void
+    {
+        Categorie::factory()->create(['nom' => 'Roman']);
+
+        $this->actingAs($this->bibliothecaire())
+            ->from(route('gestion.categories.create'))
+            ->post(route('gestion.categories.store'), ['nom' => 'Roman', 'couleur' => 'rouge'])
+            ->assertRedirect(route('gestion.categories.create'))
+            ->assertSessionHasErrors(['nom', 'couleur']);
     }
 
     public function test_m3_une_categorie_vide_peut_etre_supprimee(): void
