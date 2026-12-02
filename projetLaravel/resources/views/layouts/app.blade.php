@@ -382,6 +382,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('nouveautes') ? 'active' : '' }}" href="{{ route('nouveautes') }}">
+                            <i class="fas fa-sparkles"></i> Nouveautés
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
                             <i class="fas fa-layer-group"></i> Catégories
                         </a>

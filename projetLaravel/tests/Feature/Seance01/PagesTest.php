@@ -35,6 +35,50 @@ class PagesTest extends TestCase
         $this->get('/')->assertSee(route('contact'), false);
     }
 
+    public function test_la_presentation_statique_affiche_adresse_et_horaires(): void
+    {
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('Adresse : à compléter')
+            ->assertSee('Horaires d’ouverture')
+            ->assertSee('Mardi et jeudi');
+    }
+
+    public function test_la_page_nouveautes_affiche_les_six_derniers_livres_disponibles(): void
+    {
+        foreach (range(1, 7) as $numero) {
+            $date = now()->subDays(8 - $numero);
+            Livre::factory()->create([
+                'titre' => "Nouveauté $numero",
+                'created_at' => $date,
+                'updated_at' => $date,
+            ]);
+        }
+
+        Livre::factory()->indisponible()->create([
+            'titre' => 'Nouveauté indisponible',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->get(route('nouveautes'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Nouveauté 7',
+                'Nouveauté 6',
+                'Nouveauté 5',
+                'Nouveauté 4',
+                'Nouveauté 3',
+                'Nouveauté 2',
+            ])
+            ->assertDontSee('Nouveauté 1')
+            ->assertDontSee('Nouveauté indisponible')
+            ->assertViewHas('livres', fn ($livres) => $livres->count() === 6);
+
+        $this->get('/')
+            ->assertSee(route('nouveautes'), false);
+    }
+
     // ── Mission 1.3 🟡 — Liste des catégories ─────────────────────
 
     public function test_m3_la_page_categories_liste_les_categories_actives(): void
@@ -59,7 +103,32 @@ class PagesTest extends TestCase
         Livre::factory()->count(2)->create(['categorie_id' => $policier->id]);
 
         $this->get(route('categories.index'))
-            ->assertSee('2 livre(s)');
+            ->assertSee('Policier')
+            ->assertViewHas('categories', fn ($categories) => $categories->first()->livres_count === 2
+                && $categories->first()->livres_disponibles_count === 2);
+    }
+
+    public function test_le_tableau_de_bord_compte_les_livres_disponibles_et_trie_les_fonds(): void
+    {
+        $fondsImportant = Categorie::factory()->create(['nom' => 'Romans']);
+        $fondsRestreint = Categorie::factory()->create(['nom' => 'Poésie']);
+        $fondsArchive = Categorie::factory()->inactive()->create(['nom' => 'Archives']);
+
+        Livre::factory()->count(2)->create(['categorie_id' => $fondsImportant->id]);
+        Livre::factory()->indisponible()->create(['categorie_id' => $fondsImportant->id]);
+        Livre::factory()->create(['categorie_id' => $fondsRestreint->id]);
+        Livre::factory()->create(['categorie_id' => $fondsArchive->id]);
+
+        $this->get(route('categories.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['Romans', 'Poésie'])
+            ->assertDontSee('Archives')
+            ->assertViewHas('categories', fn ($categories) => $categories->count() === 2
+                && $categories->first()->is($fondsImportant)
+                && $categories->first()->livres_count === 3
+                && $categories->first()->livres_disponibles_count === 2
+                && $categories->last()->livres_count === 1
+                && $categories->last()->livres_disponibles_count === 1);
     }
 
     // ── Mission 1.4 🟡 — Livres d'une catégorie ───────────────────

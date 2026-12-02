@@ -1,31 +1,42 @@
 @extends('layouts.app', [
-    'title' => 'À propos',
-    'breadcrumbs' => [['label' => 'À propos', 'url' => null]],
+    'title' => 'La médiathèque',
+    'breadcrumbs' => [['label' => 'La médiathèque', 'url' => null]],
 ])
 
 @section('content')
 <div class="container">
-    <div class="col-lg-8 mx-auto">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h1 class="h3 mb-0"><i class="fas fa-info-circle"></i> À propos de BiblioTech</h1>
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="mb-4">
+                <p class="section-eyebrow mb-2">Bienvenue</p>
+                <h1>La médiathèque BiblioTech</h1>
+                <p class="lead text-muted">
+                    Un lieu de lecture, de découverte et de partage ouvert à tous.
+                </p>
             </div>
-            <div class="card-body">
-                <p>
-                    BiblioTech est l'application de la médiathèque : catalogue public, gestion des collections
-                    par les bibliothécaires, emprunts des adhérents.
-                </p>
-                <p>
-                    Elle sert de <strong>situation professionnelle</strong> aux étudiants de BTS SIO option SLAM :
-                    chacun la fait évoluer séance après séance, comme on reprend le code d'une application en service.
-                </p>
-                <h2 class="h5">Sous le capot</h2>
-                <ul>
-                    <li>Architecture MVC avec Laravel {{ app()->version() }}</li>
-                    <li>Base de données MySQL, gérée par migrations</li>
-                    <li>Vues Blade et Bootstrap 5</li>
-                    <li>Environnement GitHub Codespaces identique pour tous</li>
-                </ul>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+                            <div class="stat-icon mb-3"><i class="fas fa-location-dot"></i></div>
+                            <h2 class="h4">Nous trouver</h2>
+                            <p class="mb-0">Adresse : à compléter avec l’adresse de la médiathèque.</p>
+                        </div>
+                    </section>
+                </div>
+                <div class="col-md-6">
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+                            <div class="stat-icon mb-3"><i class="fas fa-clock"></i></div>
+                            <h2 class="h4">Horaires d’ouverture</h2>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><strong>Mardi et jeudi</strong> · 14 h – 18 h</li>
+                                <li><strong>Mercredi et samedi</strong> · 10 h – 12 h 30 et 14 h – 18 h</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     </div>

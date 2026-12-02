@@ -10,7 +10,11 @@ class CategorieController extends Controller
     public function index(): View
     {
         $categories = Categorie::actives()
-            ->withCount('livres')
+            ->withCount([
+                'livres',
+                'livres as livres_disponibles_count' => fn ($query) => $query->where('disponible', true),
+            ])
+            ->orderByDesc('livres_count')
             ->orderBy('nom')
             ->get();
 

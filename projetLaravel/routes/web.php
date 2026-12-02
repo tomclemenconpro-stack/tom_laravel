@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
 
 // Catalogue public
 Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
+Route::get('/nouveautes', [LivreController::class, 'nouveautes'])->name('nouveautes');
 Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->name('livres.show');
 Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
 Route::get('/categories', [CategorieController::class, 'index'])->name('categories.index');
