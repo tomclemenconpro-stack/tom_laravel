@@ -11,8 +11,12 @@
     <div class="row">
         <div class="col-md-4 mb-4">
             <div class="card">
-                <div class="book-cover" style="height: 360px; --couleur: {{ $livre->categorie->couleur ?? '#6c757d' }}">
-                    <div class="book-title" style="font-size: 18px;">{{ $livre->titre }}</div>
+                <div class="book-cover book-cover-large">
+                    <img src="{{ $livre->couverture ?: 'https://picsum.photos/seed/'.rawurlencode($livre->titre).'/600/900' }}"
+                         alt="Affiche de {{ $livre->titre }}">
+                    <div class="book-cover-overlay">
+                        <div class="book-title" style="font-size: 18px;">{{ $livre->titre }}</div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -27,6 +27,7 @@ class LivreRequest extends FormRequest
                 'max:20',
                 Rule::unique('livres', 'isbn')->ignore($this->route('livre')),
             ],
+            'couverture' => ['nullable', 'url', 'max:2048'],
             'resume' => ['nullable', 'string'],
         ];
     }

@@ -67,6 +67,14 @@
 </div>
 
 <div class="mb-3">
+    <label for="couverture" class="form-label">Photo / affiche du livre</label>
+    <input type="url" id="couverture" name="couverture" value="{{ old('couverture', $livre->couverture) }}"
+           placeholder="https://…/affiche.jpg"
+           class="form-control @error('couverture') is-invalid @enderror">
+    @error('couverture') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>
+
+<div class="mb-3">
     <label for="resume" class="form-label">Résumé</label>
     <textarea id="resume" name="resume" rows="4"
               class="form-control @error('resume') is-invalid @enderror">{{ old('resume', $livre->resume) }}</textarea>

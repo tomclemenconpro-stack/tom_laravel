@@ -67,14 +67,22 @@
 
         .navbar-brand i { color: var(--gold); }
 
+        .navbar-nav {
+            gap: .12rem;
+        }
+
         .navbar-nav .nav-link {
-            margin: 0 .12rem;
-            padding: .55rem .78rem;
+            margin: 0;
+            padding: .55rem .82rem;
             border-radius: 999px;
             color: rgba(255, 255, 255, .76);
             font-size: .92rem;
             font-weight: 600;
             transition: color .2s ease, background-color .2s ease;
+        }
+
+        .navbar-nav .nav-link i {
+            margin-right: .25rem;
         }
 
         .navbar-nav .nav-link:hover,
@@ -323,15 +331,34 @@
 
         /* Couverture dessinée en CSS : la couleur vient de la catégorie (base de données). */
         .book-cover {
+            position: relative;
             height: 220px;
+            overflow: hidden;
+            background: #243a32;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .book-cover-overlay {
+            position: absolute;
+            inset: auto 0 0;
             display: flex;
+            min-height: 35%;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             color: #fff;
-            font-weight: bold;
             text-align: center;
-            background: linear-gradient(145deg, var(--couleur, #6c757d) 0%, #243a32 145%);
+            background: linear-gradient(transparent, rgba(10, 25, 20, .88));
+        }
+
+        .book-cover-large {
+            height: 360px;
         }
 
         .book-title {
@@ -383,12 +410,12 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('nouveautes') ? 'active' : '' }}" href="{{ route('nouveautes') }}">
-                            <i class="fas fa-sparkles"></i> Nouveautés
+                            <i class="fas fa-bolt"></i> Nouveautés
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
-                            <i class="fas fa-layer-group"></i> Catégories
+                            <i class="fas fa-list-ul"></i> Catégories
                         </a>
                     </li>
                     <li class="nav-item">

@@ -57,6 +57,7 @@ class LivreSeeder extends Seeder
                     'annee' => $annee,
                     'nb_pages' => $pages,
                     'resume' => $resume,
+                    'couverture' => 'https://picsum.photos/seed/'.rawurlencode($titre).'/600/900',
                     'disponible' => $disponible,
                     'categorie_id' => $categorie($slug),
                     'editeur_id' => $editeurs[min(4, intdiv($i, 4))]->id,

@@ -2,8 +2,14 @@
 @props(['livre'])
 
 <div class="card h-100 shadow-sm">
-    <div class="book-cover" style="--couleur: {{ $livre->categorie->couleur ?? '#6c757d' }}">
-        <div class="book-title">{{ $livre->titre }}</div>
+    @php
+        $couverture = $livre->couverture ?: 'https://picsum.photos/seed/'.rawurlencode($livre->titre).'/600/900';
+    @endphp
+    <div class="book-cover">
+        <img src="{{ $couverture }}" alt="Affiche de {{ $livre->titre }}" loading="lazy">
+        <div class="book-cover-overlay">
+            <div class="book-title">{{ $livre->titre }}</div>
+        </div>
     </div>
 
     <div class="card-body d-flex flex-column">
