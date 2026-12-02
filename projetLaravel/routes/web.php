@@ -5,6 +5,7 @@ use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\Auth\ConnexionController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EditeurController;
 use App\Http\Controllers\EmpruntController;
 use App\Http\Controllers\Gestion\AuteurController as GestionAuteurController;
@@ -29,7 +30,8 @@ Route::get('/', [AccueilController::class, 'index'])->name('home');
 
 // Page statique : pas besoin de contrôleur
 Route::view('/about', 'about')->name('about');
-Route::view('/contact', 'contact')->name('contact');
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [ConnexionController::class, 'create'])->name('login');

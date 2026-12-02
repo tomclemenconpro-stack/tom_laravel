@@ -6,43 +6,31 @@
 @section('content')
 <div class="container">
     <div class="mb-4">
-        <p class="section-eyebrow mb-2">Tableau de bord du fonds</p>
-        <h1 class="fw-bold mb-1">Le fonds par catégorie</h1>
-        <p class="text-muted mb-0">Volumes totaux et livres disponibles, du fonds le plus fourni au moins fourni.</p>
+        <p class="section-eyebrow mb-2">Explorer le fonds</p>
+        <h1 class="fw-bold mb-1">Nos univers littéraires</h1>
+        <p class="text-muted mb-0">Parcourez les collections et découvrez les ouvrages disponibles.</p>
     </div>
 
-    <div class="card">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th class="ps-4">Catégorie</th>
-                        <th class="text-end">Livres au total</th>
-                        <th class="text-end pe-4">Disponibles</th>
-                    </tr>
-                </thead>
-                <tbody>
+    <div class="row category-index">
         @forelse($categories as $categorie)
-                    <tr>
-                        <td class="ps-4">
-                            <a class="fw-semibold text-decoration-none"
-                               href="{{ route('categories.show', $categorie->slug) }}">
-                                {{ $categorie->nom }}
-                            </a>
-                        </td>
-                        <td class="text-end">{{ $categorie->livres_count }}</td>
-                        <td class="text-end pe-4">
-                            <span class="badge text-bg-success">{{ $categorie->livres_disponibles_count }}</span>
-                        </td>
-                    </tr>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <a class="category-card" href="{{ route('categories.show', $categorie->slug) }}"
+                   style="--category-color: {{ $categorie->couleur }}">
+                    <div class="category-card-pattern"></div>
+                    <div class="category-card-icon"><i class="{{ $categorie->icone }}"></i></div>
+                    <div class="category-card-body">
+                        <h2>{{ $categorie->nom }}</h2>
+                        <p>{{ $categorie->description }}</p>
+                        <div class="category-card-meta">
+                            <span>{{ $categorie->livres_count }} livre{{ $categorie->livres_count > 1 ? 's' : '' }}</span>
+                            <span>{{ $categorie->livres_disponibles_count }} disponible{{ $categorie->livres_disponibles_count > 1 ? 's' : '' }}</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
         @empty
-                    <tr>
-                        <td colspan="3" class="text-center text-muted py-4">Aucune catégorie disponible.</td>
-                    </tr>
+            <div class="col-12"><p class="text-muted">Aucune catégorie disponible.</p></div>
         @endforelse
-                </tbody>
-            </table>
-        </div>
     </div>
 </div>
 @endsection

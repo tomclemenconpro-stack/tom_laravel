@@ -1,7 +1,7 @@
 @extends('layouts.app', ['title' => 'Accueil'])
 
 @section('content')
-<div class="container">
+<div class="container home-page">
     <section class="hero-panel mb-5">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
@@ -53,7 +53,7 @@
         </div>
     </div>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 home-feature-heading">
         <div>
             <p class="section-eyebrow mb-2">Le coin des nouveautés</p>
             <h2 class="mb-0">À découvrir en ce moment</h2>
@@ -63,7 +63,7 @@
         </a>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-4 home-feature-grid">
         @forelse($livresEnVedette as $livre)
             <div class="col-md-4"><x-livre-card :livre="$livre" /></div>
         @empty

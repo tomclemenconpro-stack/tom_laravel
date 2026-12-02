@@ -4,48 +4,81 @@
 ])
 
 @section('content')
-<div class="container">
-    <div class="mb-4">
-        <p class="section-eyebrow mb-2">Tableau de bord du catalogue</p>
-        <h1 class="fw-bold mb-1">Les éditeurs</h1>
-        <p class="text-muted mb-0">Répartition des livres par éditeur ; les cinq premiers sont mis en évidence.</p>
+@php
+    $totalLivres = $editeurs->sum('livres_count');
+    $topEditeurs = $editeurs->take(5);
+@endphp
+
+<div class="container editeurs-page">
+    <section class="editeurs-hero mb-5">
+        <div class="editeurs-hero-mark"><i class="fas fa-building"></i></div>
+        <div>
+            <p class="editeurs-kicker">Maisons d’édition</p>
+            <h1>Les éditeurs</h1>
+            <p>Explorez les maisons représentées au sein de notre catalogue.</p>
+        </div>
+        <div class="editeurs-hero-stat">
+            <strong>{{ $editeurs->count() }}</strong>
+            <span>maisons · {{ $totalLivres }} livres</span>
+        </div>
+    </section>
+
+    @if($topEditeurs->isNotEmpty())
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <p class="section-eyebrow mb-2">Les plus représentés</p>
+                <h2 class="h3 fw-bold mb-0">Classement du fonds</h2>
+            </div>
+        </div>
+
+        @php
+            $maximumLivres = max(1, (int) $topEditeurs->max('livres_count'));
+        @endphp
+        <div class="editeur-ranking mb-5">
+            @foreach($topEditeurs as $editeur)
+                <a class="editeur-ranking-row {{ $loop->first ? 'is-leading' : '' }}"
+                   href="{{ route('editeurs.show', $editeur) }}">
+                    <div class="editeur-ranking-position">
+                        <span>{{ $loop->iteration }}</span>
+                    </div>
+                    <div class="editeur-ranking-main">
+                        <strong>{{ $editeur->nom }}</strong>
+                        <div class="editeur-ranking-bar" aria-label="{{ $editeur->livres_count }} livres">
+                            <span style="width: {{ $maximumLivres ? round(($editeur->livres_count / $maximumLivres) * 100) : 0 }}%"></span>
+                        </div>
+                    </div>
+                    <div class="editeur-ranking-count">
+                        <strong>{{ $editeur->livres_count }}</strong>
+                        <span>livre{{ $editeur->livres_count > 1 ? 's' : '' }}</span>
+                    </div>
+                    <i class="fas fa-chevron-right editeur-ranking-arrow"></i>
+                </a>
+            @endforeach
+        </div>
+    @endif
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0">Toutes les maisons</h2>
+        <span class="editeurs-count">{{ $editeurs->count() }} éditeur{{ $editeurs->count() > 1 ? 's' : '' }}</span>
     </div>
 
-    <div class="card">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th class="ps-4">Éditeur</th>
-                        <th>Ville</th>
-                        <th class="text-end pe-4">Livres au catalogue</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($editeurs as $editeur)
-                        <tr @if($loop->iteration <= 5) class="table-warning" @endif>
-                            <td class="ps-4">
-                                @if($loop->iteration <= 5)
-                                    <span class="badge text-bg-warning me-2">Top {{ $loop->iteration }}</span>
-                                @endif
-                                <a class="fw-semibold text-decoration-none"
-                                   href="{{ route('editeurs.show', $editeur) }}">
-                                    {{ $editeur->nom }}
-                                </a>
-                            </td>
-                            <td>{{ $editeur->ville ?? '—' }}</td>
-                            <td class="text-end pe-4">{{ $editeur->livres_count }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3" class="text-center text-muted py-4">
-                                Aucun éditeur n’est encore référencé.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+    <div class="editeur-directory">
+        @forelse($editeurs as $editeur)
+            <a class="editeur-directory-row" href="{{ route('editeurs.show', $editeur) }}">
+                <div class="editeur-monogram">{{ mb_strtoupper(mb_substr($editeur->nom, 0, 1)) }}</div>
+                <div class="editeur-directory-name">
+                    <strong>{{ $editeur->nom }}</strong>
+                    <span>{{ $editeur->ville ?: 'Ville non renseignée' }}</span>
+                </div>
+                <div class="editeur-directory-count">
+                    <strong>{{ $editeur->livres_count }}</strong>
+                    <span>livre{{ $editeur->livres_count > 1 ? 's' : '' }}</span>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        @empty
+            <div class="editeurs-empty">Aucun éditeur n’est encore référencé.</div>
+        @endforelse
     </div>
 </div>
 @endsection
