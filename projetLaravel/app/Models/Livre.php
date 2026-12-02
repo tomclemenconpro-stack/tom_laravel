@@ -17,6 +17,7 @@ class Livre extends Model
     protected $fillable = [
         'titre',
         'auteur_id',
+        'editeur_id',
         'annee',
         'nb_pages',
         'isbn',
@@ -48,6 +49,11 @@ class Livre extends Model
         return $this->belongsTo(Auteur::class);
     }
 
+    public function editeur(): BelongsTo
+    {
+        return $this->belongsTo(Editeur::class);
+    }
+
     public function emprunts(): HasMany
     {
         return $this->hasMany(Emprunt::class);
@@ -62,8 +68,8 @@ class Livre extends Model
     }
 
     /**
-     * Recherche par titre ou auteur.
-     * Le where(function…) regroupe les recherches sur le titre et l'auteur.
+     * Recherche par titre, auteur ou éditeur.
+     * Le where(function…) regroupe les critères de recherche.
      * Les parenthèses empêchent le OR d'« avaler » les autres conditions (disponible = 1…).
      */
     public function scopeRecherche(Builder $query, string $terme): Builder
@@ -73,6 +79,9 @@ class Livre extends Model
                 ->orWhereHas('auteur', function (Builder $auteur) use ($terme) {
                     $auteur->where('nom', 'like', '%'.$terme.'%')
                         ->orWhere('prenom', 'like', '%'.$terme.'%');
+                })
+                ->orWhereHas('editeur', function (Builder $editeur) use ($terme) {
+                    $editeur->where('nom', 'like', '%'.$terme.'%');
                 });
         });
     }

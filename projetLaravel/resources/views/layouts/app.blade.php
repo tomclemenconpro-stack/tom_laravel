@@ -392,6 +392,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('editeurs.*') ? 'active' : '' }}" href="{{ route('editeurs.index') }}">
+                            <i class="fas fa-building"></i> Éditeurs
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
                             <i class="fas fa-info-circle"></i> À propos
                         </a>
@@ -405,7 +410,7 @@
 
                 <form class="d-none d-lg-flex nav-search me-lg-3" action="{{ route('livres.search') }}" method="GET" role="search">
                     <input class="form-control me-2" type="search" name="q" aria-label="Rechercher"
-                           placeholder="Titre ou auteur…" value="{{ request('q') }}">
+                           placeholder="Titre, auteur ou éditeur…" value="{{ request('q') }}">
                     <button class="btn btn-outline-light" type="submit" aria-label="Lancer la recherche">
                         <i class="fas fa-search"></i>
                     </button>
@@ -424,6 +429,9 @@
                         @if(auth()->user()->isStaff())
                             <a href="{{ route('gestion.livres.index') }}" class="nav-link text-white">
                                 <i class="fas fa-screwdriver-wrench me-1"></i>Gestion
+                            </a>
+                            <a href="{{ route('gestion.editeurs.index') }}" class="nav-link text-white">
+                                <i class="fas fa-building me-1"></i>Éditeurs
                             </a>
                             <a href="{{ route('gestion.emprunts.retards') }}" class="nav-link text-white">
                                 <i class="fas fa-clock me-1"></i>Retards

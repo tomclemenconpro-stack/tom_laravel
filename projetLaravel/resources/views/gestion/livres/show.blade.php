@@ -13,6 +13,9 @@
         <dt class="col-sm-3">Auteur</dt>
         <dd class="col-sm-9">{{ $livre->auteur?->nom_complet ?? 'Non renseigné' }}</dd>
 
+        <dt class="col-sm-3">Éditeur</dt>
+        <dd class="col-sm-9">{{ $livre->editeur?->nom ?? 'Non renseigné' }}</dd>
+
         <dt class="col-sm-3">Catégorie</dt>
         <dd class="col-sm-9">{{ $livre->categorie?->nom ?? 'Non classé' }}</dd>
 

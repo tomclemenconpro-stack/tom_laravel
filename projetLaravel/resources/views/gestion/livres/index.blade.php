@@ -13,6 +13,9 @@
             <a href="{{ route('gestion.categories.index') }}" class="btn btn-outline-secondary">
                 Gérer les catégories
             </a>
+            <a href="{{ route('gestion.editeurs.index') }}" class="btn btn-outline-secondary">
+                Gérer les éditeurs
+            </a>
             <a href="{{ route('gestion.livres.create') }}" class="btn btn-primary">
                 <i class="fas fa-plus"></i> Ajouter un livre
             </a>
@@ -21,9 +24,9 @@
 
     <form method="GET" action="{{ route('gestion.livres.index') }}" class="row g-2 mb-4">
         <div class="col-md-6">
-            <label for="q" class="visually-hidden">Titre ou auteur</label>
+            <label for="q" class="visually-hidden">Titre, auteur ou éditeur</label>
             <input id="q" type="search" name="q" value="{{ request('q') }}"
-                   class="form-control" placeholder="Rechercher par titre ou auteur…">
+                   class="form-control" placeholder="Rechercher par titre, auteur ou éditeur…">
         </div>
         <div class="col-md-4">
             <label for="categorie" class="visually-hidden">Catégorie</label>
@@ -48,6 +51,7 @@
                 <tr>
                     <th>Titre</th>
                     <th>Auteur</th>
+                    <th>Éditeur</th>
                     <th>Catégorie</th>
                     <th>Statut</th>
                     <th>Actions</th>
@@ -58,6 +62,7 @@
                     <tr>
                         <td><a href="{{ route('gestion.livres.show', $livre) }}">{{ $livre->titre }}</a></td>
                         <td>{{ $livre->auteur?->nom_complet ?? 'Non renseigné' }}</td>
+                        <td>{{ $livre->editeur?->nom ?? 'Non renseigné' }}</td>
                         <td>{{ $livre->categorie?->nom ?? 'Non classé' }}</td>
                         <td>{{ $livre->disponible ? 'Disponible' : 'Emprunté' }}</td>
                         <td class="text-nowrap">
@@ -74,7 +79,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted">Aucun livre à afficher.</td>
+                        <td colspan="6" class="text-center text-muted">Aucun livre à afficher.</td>
                     </tr>
                 @endforelse
             </tbody>

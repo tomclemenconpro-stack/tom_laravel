@@ -5,8 +5,10 @@ use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\Auth\ConnexionController;
 use App\Http\Controllers\Auth\InscriptionController;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\EditeurController;
 use App\Http\Controllers\EmpruntController;
 use App\Http\Controllers\Gestion\CategorieController as GestionCategorieController;
+use App\Http\Controllers\Gestion\EditeurController as GestionEditeurController;
 use App\Http\Controllers\Gestion\EmpruntController as GestionEmpruntController;
 use App\Http\Controllers\Gestion\LivreController as GestionLivreController;
 use App\Http\Controllers\LivreController;
@@ -51,6 +53,8 @@ Route::get('/livre/{id}', [LivreController::class, 'show'])->whereNumber('id')->
 Route::get('/recherche', [LivreController::class, 'search'])->name('livres.search');
 Route::get('/categories', [CategorieController::class, 'index'])->name('categories.index');
 Route::get('/categories/{slug}', [CategorieController::class, 'show'])->name('categories.show');
+Route::get('/editeurs', [EditeurController::class, 'index'])->name('editeurs.index');
+Route::get('/editeurs/{editeur}', [EditeurController::class, 'show'])->name('editeurs.show');
 Route::get('/auteurs/{auteur}', [AuteurController::class, 'show'])->name('auteurs.show');
 
 Route::prefix('gestion')->name('gestion.')
@@ -60,6 +64,7 @@ Route::prefix('gestion')->name('gestion.')
         Route::resource('categories', GestionCategorieController::class)
             ->except('show')
             ->parameters(['categories' => 'categorie']);
+        Route::resource('editeurs', GestionEditeurController::class)->except('show');
         Route::get('emprunts/retards', [GestionEmpruntController::class, 'retards'])
             ->name('emprunts.retards');
         Route::post('emprunts/{emprunt}/retour', [GestionEmpruntController::class, 'retour'])
